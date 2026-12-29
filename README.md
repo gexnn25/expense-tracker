@@ -1,27 +1,35 @@
 # Expense Tracker
 
-Консольный трекер расходов на Python. Помогает записывать траты
-и видеть, на что уходят деньги.
+A console-based expense tracker in Python. Helps record expenses and see where your money goes.
 
-## Возможности
+## Features
 
-- Добавление трат с названием, категорией и ценой
-- Если категорию не указать, трата попадёт в «другое»
-- Удаление траты по номеру с возможностью отмены
-- Отчёт: список трат, общая сумма, самая дорогая и самая дешёвая
-- Расходы по категориям, от больших к меньшим
-- Проверка ввода: цена должна быть целым числом больше нуля
-- Сохранение данных в JSON, они не пропадают после выхода
+- Add expenses with a name, category, and price
+- Fall back to `other` if the category is left blank
+- Delete an expense by number with undo (`0`)
+- Report: list of expenses, total spent, most expensive, and cheapest item
+- Category breakdown sorted from highest to lowest
+- Input validation: price must be a positive integer
+- JSON persistence in `expenses.json` so data is saved after exit
 
-## Запуск
+## Usage
 
-Нужен Python 3, сторонние библиотеки не требуются.
+Requires Python 3. No third-party libraries are needed.
 
-    python main.py
+```bash
+python main.py
+```
 
-## Управление
+### Menu Options
 
-- `1`: добавить траты (пустой Enter завершает ввод)
-- `2`: показать отчёт
-- `3`: удалить трату (`0` отменяет)
-- `0`: выходgit add .
+- `1` — Add expenses
+- `2` — Show report
+- `3` — Delete expense
+- `0` — Exit
+
+## Configuration
+
+Main settings are constants at the top of `main.py`:
+
+- `FILE_NAME` — path to the JSON storage file (`expenses.json` by default)
+- `DEFAULT_CATEGORY` — fallback category when none is entered (`other` by default)
